@@ -1,0 +1,189 @@
+/* ========================================================= */
+
+
+/* ESTILOS ESPECÍFICOS PARA EL PANEL DE ADMINISTRACIÓN */
+
+
+/* ========================================================= */
+
+
+/* Reset básico para el body del panel */
+
+body {
+    background-color: var(--color-background);
+    /* Reutiliza tu fondo gris claro */
+    min-height: 100vh;
+}
+
+
+/* --------------------------------------------------------- */
+
+
+/* HEADER: Menú Superior */
+
+
+/* --------------------------------------------------------- */
+
+.admin-header {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--color-primary);
+    /* Línea de acento NovaCare */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo-admin {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.logo-admin i {
+    color: var(--color-primary);
+    margin-right: 5px;
+    font-size: 24px;
+}
+
+
+/* Navegación (Links) */
+
+.admin-nav a {
+    color: var(--color-text-light);
+    font-weight: 600;
+    margin-right: 20px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.admin-nav a i {
+    margin-right: 5px;
+}
+
+.admin-nav a:hover {
+    background-color: var(--color-gray-bg);
+    color: var(--color-text-dark);
+}
+
+.admin-nav a.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+
+/* Información del Usuario */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info {
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+.logout-btn {
+    color: var(--color-text-light);
+    font-size: 20px;
+    transition: color 0.3s;
+}
+
+.logout-btn:hover {
+    color: var(--color-tercero, #FF0000);
+    /* Color de acento o rojo para cerrar sesión */
+}
+
+
+/* --------------------------------------------------------- */
+
+
+/* MAIN: Contenido del Panel */
+
+
+/* --------------------------------------------------------- */
+
+.admin-main-content {
+    padding: 40px;
+}
+
+.content-wrapper {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    min-height: 600px;
+    /* Altura mínima para mostrar el espacio reservado */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.content-wrapper h2 {
+    color: var(--color-primary);
+    margin-top: 0;
+}
+
+.dashboard-placeholder {
+    text-align: center;
+    padding: 80px 20px;
+    margin-top: 50px;
+    border: 2px dashed var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-light);
+}
+
+.dashboard-placeholder i {
+    font-size: 50px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.dashboard-placeholder p {
+    font-size: 18px;
+}
+
+
+/* --------------------------------------------------------- */
+
+
+/* RESPONSIVE (Móvil/Tablet) */
+
+
+/* --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+    .header-left {
+        width: 100%;
+        margin-bottom: 15px;
+        justify-content: space-between;
+    }
+    .admin-nav {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .admin-nav a {
+        flex-grow: 1;
+        /* Para que los enlaces ocupen el ancho disponible */
+        text-align: center;
+        margin-right: 0;
+    }
+    .admin-main-content {
+        padding: 20px;
+    }
+}

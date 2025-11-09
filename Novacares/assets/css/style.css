@@ -1,0 +1,280 @@
+:root {
+    --color-primary: #1976D2;
+    /* Azul para el botón */
+    --color-secondary: #00A19D;
+    /* Posible color de acento del logo */
+    --color-text-dark: #333;
+    --color-text-light: #555;
+    --color-gray-bg: #EAEAEA;
+    --color-modal-bg: #FFFFFF;
+    --color-overlay-bg: rgba(0, 0, 0, 0.1);
+    /* Fondo gris sutil */
+    --color-border: #DEDEDE;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* Usaremos el fondo gris que abarca todo */
+    background-color: var(--color-gray-bg);
+    color: var(--color-text-dark);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+
+/* ========================================================= */
+
+
+/* NAVBAR */
+
+
+/* ========================================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: var(--color-modal-bg);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--color-text-dark);
+}
+
+.logo img {
+    width: 30px;
+    margin-right: 8px;
+    /* Necesitarás una imagen de logo azul/negro */
+}
+
+nav a {
+    margin-left: 20px;
+    color: var(--color-text-light);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-primary);
+}
+
+
+/* ========================================================= */
+
+
+/* HERO SECTION & BACKGROUND */
+
+
+/* ========================================================= */
+
+.hero-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Ocupa el resto de la altura de la ventana */
+    min-height: calc(100vh - 60px);
+    background-color: var(--color-gray-bg);
+    padding: 20px;
+}
+
+.hero-content {
+    position: absolute;
+    left: 40px;
+    top: 150px;
+    max-width: 400px;
+    /* Para que el texto se vea "apagado" y el formulario resalte */
+    opacity: 0.65;
+    z-index: 5;
+}
+
+.hero-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* Icono de corazón/cruz en el fondo (el elemento azul grande) */
+
+
+/* Icono de corazón/cruz en el fondo (el elemento azul grande) */
+
+.background-icon {
+    position: absolute;
+    right: 5%;
+    bottom: 5%;
+    width: 450px;
+    height: 450px;
+    background-image: url('assets/img/Novacarelogo.png');
+    /* Usa tu logo como imagen de fondo */
+    background-size: contain;
+    /* Ajusta la imagen al tamaño del contenedor */
+    background-repeat: no-repeat;
+    /* Evita que la imagen se repita */
+    background-position: center;
+    /* Centra la imagen dentro del contenedor */
+    /* Elimina o comenta estas propiedades si solo quieres el logo */
+    /* background-color: #bbdefb; */
+    /* border-radius: 50%; */
+    opacity: 0.7;
+    /* Mantén la opacidad si deseas que se vea un poco transparente */
+    /* Mantén la rotación si es parte del diseño */
+    z-index: 1;
+    /* Elimina todas las propiedades 'mask' si solo quieres la imagen de fondo */
+    /* mask-image: none; */
+    /* -webkit-mask-image: none; */
+}
+
+
+/* ========================================================= */
+
+
+/* FORMULARIO CENTRADO (Modal-like) */
+
+
+/* ========================================================= */
+
+
+/* Contenedor Flex para centrar el formulario */
+
+.login-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.login-box {
+    background: var(--color-modal-bg);
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    /* Sombra suave para que flote, como en la imagen */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.login-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.login-subtitle {
+    font-size: 14px;
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+}
+
+
+/* Estilos de Formulario */
+
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 16px;
+    /* Estilo del placeholder como en la imagen */
+    color: var(--color-text-dark);
+}
+
+
+/* Enlaces y Checkbox de Recordarme */
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.remember-me input {
+    margin-right: 5px;
+}
+
+.forgot-password {
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+
+/* Botón de Iniciar Sesión */
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-primary);
+    color: var(--color-modal-bg);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #1565C0;
+}
+
+
+/* Enlace de Registro */
+
+.register-link {
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+.register-link a {
+    font-weight: 600;
+}

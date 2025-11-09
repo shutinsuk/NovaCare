@@ -1,0 +1,238 @@
+/* ========================================================= */
+
+
+/* VARIABLES PARA REGISTRO (Puedes usar las existentes) */
+
+
+/* ========================================================= */
+
+:root {
+    /* Asumiendo que estas ya están definidas en tu style.css */
+    --color-primary: #1976D2;
+    /* Azul para el botón */
+    --color-text-dark: #333;
+    --color-text-light: #555;
+    --color-border: #DEDEDE;
+    --color-background: #F8F8F8;
+    /* Fondo sutil de la página */
+}
+
+
+/* bODY */
+
+body {
+    margin: 0;
+    /* Elimina el margen exterior del body (MUY IMPORTANTE) */
+    padding: 0;
+    /* Elimina el padding interior del body */
+    overflow-x: hidden;
+    /* Evita barras de desplazamiento horizontales si algo se sale */
+    min-height: 100vh;
+    /* Asegura que el body ocupe toda la altura de la ventana */
+    display: flex;
+    /* Asegura que el contenedor principal flex pueda estirarse */
+    flex-direction: column;
+    /* Si tu body contiene el nav y luego el .registration-container */
+}
+
+
+/* Estilos de Registro */
+
+.registration-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-background);
+}
+
+.form-image-side {
+    /* La imagen ocupa el 50% en escritorio */
+    flex: 1 1 50%;
+    background-image: url('../img/personaviendonovacare.png');
+    /* Reemplaza con la ruta a tu imagen del doctor */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0%;
+}
+
+.form-content-side {
+    /* El contenido del formulario ocupa el 50% en escritorio */
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Centra verticalmente el contenido */
+    align-items: center;
+    padding: 40px 20px;
+    background-color: white;
+    /* Fondo blanco del formulario */
+}
+
+.form-header {
+    text-align: left;
+    max-width: 450px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.logo-reg {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--color-text-dark);
+    margin-bottom: 30px;
+}
+
+.logo-reg img {
+    width: 70px;
+    margin-right: 8px;
+}
+
+.form-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin: 0 0 5px 0;
+}
+
+.form-header .subtitle {
+    font-size: 16px;
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+
+/* Estilos del Formulario */
+
+.registration-form {
+    max-width: 450px;
+    width: 100%;
+    text-align: left;
+}
+
+
+/* espacio entre uno y otro ?\ */
+
+.form-row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 15px;
+}
+
+.form-group-reg {
+    margin-bottom: 15px;
+}
+
+.form-group-reg.half-width {
+    flex: 1 1 40%;
+}
+
+.form-group-reg label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--color-text-dark);
+}
+
+.form-group-reg input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 16px;
+    color: var(--color-text-dark);
+}
+
+
+/* Checkbox de Términos */
+
+.form-actions-reg {
+    margin: 10px 0 30px 0;
+}
+
+.terms-checkbox {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    margin-right: 10px;
+    width: 16px;
+    height: 16px;
+}
+
+.terms-checkbox a {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+
+/* Botón Principal */
+
+.btn-primary-reg {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 15px;
+}
+
+.btn-primary-reg:hover {
+    background-color: #1565C0;
+}
+
+
+/* Enlace de Iniciar Sesión */
+
+.login-link-reg {
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+.login-link-reg a {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+
+/* ========================================================= */
+
+
+/* RESPONSIVE (Móviles) */
+
+
+/* ========================================================= */
+
+@media (max-width: 900px) {
+    .registration-container {
+        flex-direction: column;
+        /* Apila las columnas en móviles */
+    }
+    .form-image-side {
+        /* Ocultamos o reducimos la imagen en móviles */
+        display: none;
+        /* Si quieres mantenerla, puedes darle una altura fija: height: 200px; */
+    }
+    .form-content-side {
+        /* Ocupa todo el ancho cuando la imagen está oculta */
+        flex: 1 1 100%;
+        padding: 40px 20px;
+    }
+    .form-row {
+        flex-direction: column;
+        /* Apila Nombre y Apellido en móviles */
+        gap: 0;
+    }
+    .form-group-reg.half-width {
+        flex: auto;
+    }
+}
